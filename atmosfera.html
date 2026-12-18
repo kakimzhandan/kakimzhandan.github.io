@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Атмосфера: платформа раздела</title>
+<meta name="claude:search" content="Учебная платформа по разделу «Атмосфера» для 7 класса географии. Большой разрез атмосферы с ползунком высоты показывает слой, температуру и давление; дальше разделы с калькуляторами температуры, давления и влажности, бризом днём и ночью, облаками и осадками, погодой и климатом, заданием «Проверь ИИ» и ссылкой на тест. Похоже на интерактивный учебник или цифровой рабочий лист.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Идея: подъём сквозь небо. Палитра неба от горизонта к космосу, золото солнца как акцент. Montserrat для заголовков, Fira Sans для текста. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f7fd,#0b1328);--card:light-dark(#ffffff,#121d38);--ink:light-dark(#14213d,#e6edfa);--mut:light-dark(#56627d,#a3b2cf);--line:light-dark(#dce5f2,#263559);--sky:light-dark(#3b74d6,#7fb0ff);--deep:#14213d;--sun:#f2b544;--ok:light-dark(#1f8f78,#5fd3b8);--bad:light-dark(#d14a63,#ff8ea2);--band:light-dark(#e6eefa,#0f1a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Fira Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,'Fira Sans',sans-serif;line-height:1.08;margin:0 0 .45em;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,46px);font-weight:900}h3{font-size:21px;font-weight:800}
+p{margin:0 0 .8em;max-width:68ch}
+.band{padding:clamp(40px,6vw,84px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--band)}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:999px;border:2px solid var(--sky);background:var(--card);color:var(--ink);padding:0 18px;cursor:pointer;font-weight:600}
+button[aria-pressed=true]{background:var(--sky);color:#fff}
+input[type=range]{width:100%;accent-color:var(--sky);height:44px}
+input[type=number],select{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.card{background:var(--card);border-radius:20px;padding:22px 24px;border:1px solid var(--line)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:820px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:Montserrat,sans-serif;font-weight:900;font-size:clamp(30px,4vw,44px);line-height:1;color:var(--sky)}
+.note{font-size:14px;color:var(--mut)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:22px;padding:10px max(5vw,16px);max-width:none}
+.logo{flex:none;font-family:Montserrat;font-weight:900;font-size:19px;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.logo i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe7a8,#f2b544 55%,#e08a1c)}
+.links{flex:1;display:flex;gap:4px 18px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;color:#cfdcf5;text-decoration:none;white-space:nowrap;padding:8px 0;font-size:15px;font-weight:500}
+.links a:hover{color:#fff}
+</style>
+<header class="top"><div class="wrap"><span class="logo"><i></i>Атмосфера</span>
+<nav class="links" aria-label="Разделы">
+<a href="#stroenie">Строение</a><a href="#temperatura">Температура</a><a href="#davlenie">Давление</a><a href="#veter">Ветер</a><a href="#vlazhnost">Влажность</a><a href="#oblaka">Облака и осадки</a><a href="#pogoda">Погода и климат</a><a href="#proverka">Проверь ИИ</a><a href="#test">Тест</a>
+</nav></div></header>
+
+<style>
+.hero{background:linear-gradient(180deg,#0b1530 0%,#1d3a7a 38%,#3b74d6 66%,#8cc3f5 88%,#f6d69a 100%);color:#fff;padding-bottom:clamp(30px,4vw,60px)}
+.hgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(22px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);font-weight:900;letter-spacing:-.035em;line-height:.98}
+.hero .lede{font-size:clamp(18px,1.8vw,21px);color:#e3ecfb}
+.readout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.readout div{background:rgba(10,20,48,.45);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:12px 14px;font-size:14px;color:#cfdcf5}
+.readout strong{display:block;font-family:Montserrat;font-weight:900;font-size:clamp(20px,2.4vw,28px);color:#fff;line-height:1.15}
+.hctl{margin-top:16px}.hctl label{font-weight:600}
+.fig{position:relative;border-radius:26px;overflow:hidden;min-height:560px;background:#0b1530;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:460px}}
+.readout div:first-child{grid-column:1/-1}
+</style>
+<section class="band hero" id="stroenie"><div class="wrap hgrid">
+  <div>
+    <h1>Поднимитесь сквозь атмосферу</h1>
+    <p class="lede">Двигайте ползунок высоты и смотрите, как меняются слой, температура и давление. Потом проходите разделы по порядку: от температуры воздуха до погоды и климата.</p>
+    <div class="hctl"><label for="h">Высота: <span id="hv">0 км</span></label>
+    <input type="range" id="h" min="0" max="120" step="0.5" value="8.8"></div>
+    <div class="readout">
+      <div>Слой<strong id="rL">тропосфера</strong></div>
+      <div>Температура<strong id="rT">-42 °C</strong></div>
+      <div>Давление<strong id="rP">240 мм</strong></div>
+    </div>
+    <p class="note" style="color:#cfdcf5;margin-top:12px">Значения средние, по стандартной атмосфере. Давление в мм рт. ст.</p>
+  </div>
+  <div class="fig" id="fig" aria-label="Разрез атмосферы от поверхности до 120 км"><svg id="sky" role="img"></svg></div>
+</div></section>
+
+<style>
+.layers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:8px}
+.layers .card{border-top:6px solid var(--c)}
+.layers b{font-family:Montserrat;font-weight:800;font-size:18px;display:block}
+.layers small{color:var(--mut);display:block;margin-bottom:6px;font-size:14px}
+.layers p{font-size:15.5px;margin:0}
+@media(max-width:980px){.layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.layers{grid-template-columns:minmax(0,1fr)}}
+.comp{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:14px 0 8px;font-weight:600;font-size:15px}
+.comp span{display:flex;align-items:center;padding:0 12px;color:#fff;white-space:nowrap}
+</style>
+<section class="band"><div class="wrap">
+  <h2>Состав и строение атмосферы</h2>
+  <p>Атмосфера: воздушная оболочка Земли. Её удерживает сила тяжести, поэтому почти вся масса воздуха собрана внизу: около 80% приходится на тропосферу.</p>
+  <div class="comp" aria-label="Состав воздуха"><span style="width:78%;background:#3b74d6">Азот 78%</span><span style="width:21%;background:#1f8f78">Кислород 21%</span><span style="width:6%;background:#f2b544;color:#14213d;padding:0 6px">1%</span></div>
+  <p class="note">Оставшийся 1%: аргон (около 0,9%), углекислый газ (около 0,04%) и другие газы. Водяного пара в воздухе от 0 до 4%, его количество меняется.</p>
+  <div class="layers" id="layers"></div>
+</div></section>
+
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+.res{margin-top:18px;padding:18px 20px;border-radius:16px;background:var(--band)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chips button{font-size:15px;min-height:40px;border-color:var(--line)}
+.thermo{display:flex;align-items:flex-end;gap:10px;height:180px;margin-top:12px}
+.thermo div{flex:1;border-radius:10px 10px 4px 4px;background:var(--sky);position:relative;min-height:6px;transition:height .3s}
+.thermo div span{position:absolute;top:-24px;left:0;right:0;text-align:center;font-weight:600;font-size:14px}
+.thermo-l{display:flex;gap:10px;font-size:13px;color:var(--mut);margin-top:6px}.thermo-l span{flex:1;text-align:center}
+</style>
+<section class="band alt" id="temperatura"><div class="wrap">
+  <h2>Температура воздуха</h2>
+  <p>Воздух нагревается не от солнечных лучей, а от земной поверхности. Поэтому в тропосфере чем выше, тем холоднее: в среднем на 6 °C на каждый километр подъёма.</p>
+  <div class="g2">
+    <div class="card">
+      <h3>Калькулятор: как остынет воздух в горах</h3>
+      <div class="chips" id="peaks"></div>
+      <div class="calc">
+        <label>Внизу, °C<input type="number" id="t0" value="20"></label>
+        <label>Подъём, м<input type="number" id="dh" value="1400" min="0" max="10000" step="100"></label>
+      </div>
+      <div class="res"><span class="note">Наверху будет примерно</span><div class="big" id="t1">11,6 °C</div><span class="note" id="tw"></span></div>
+    </div>
+    <div class="card">
+      <h3>Суточная амплитуда</h3>
+      <p style="font-size:15.5px">Амплитуда: разница между самой высокой и самой низкой температурой. Средняя: сумма, делённая на число измерений.</p>
+      <div class="calc" style="grid-template-columns:repeat(4,minmax(0,1fr))">
+        <label>1:00<input type="number" id="m1" value="12"></label>
+        <label>7:00<input type="number" id="m2" value="9"></label>
+        <label>13:00<input type="number" id="m3" value="23"></label>
+        <label>19:00<input type="number" id="m4" value="17"></label>
+      </div>
+      <div class="thermo" id="th"></div><div class="thermo-l"><span>1:00</span><span>7:00</span><span>13:00</span><span>19:00</span></div>
+      <div class="res" style="display:flex;gap:28px;flex-wrap:wrap"><div><span class="note">Амплитуда</span><div class="big" id="amp"></div></div><div><span class="note">Средняя</span><div class="big" id="avg"></div></div></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.gauge{display:block;width:100%;max-width:320px;margin:0 auto}
+</style>
+<section class="band" id="davlenie"><div class="wrap">
+  <h2>Атмосферное давление</h2>
+  <p>Воздух давит на земную поверхность всей своей толщей. Нормальное давление на уровне моря при 0 °C равно 760 мм рт. ст. В нижних слоях с подъёмом на каждые 10,5 м давление падает примерно на 1 мм.</p>
+  <div class="g2">
+    <div class="card">
+      <h3>Барометр в горах</h3>
+      <label for="ph">Высота над уровнем моря: <b id="phv">800 м</b></label>
+      <input type="range" id="ph" min="0" max="1500" step="10" value="800">
+      <div class="chips" id="pplaces"></div>
+      <div class="res"><span class="note">Давление примерно</span><div class="big" id="pv">684 мм рт. ст.</div><span class="note">Формула для нижних слоёв, до 1-1,5 км: p = 760 - h : 10,5. Выше давление падает медленнее.</span></div>
+    </div>
+    <div class="card" style="display:flex;flex-direction:column;justify-content:center">
+      <svg class="gauge" id="gauge" viewBox="0 0 320 200" role="img" aria-label="Шкала барометра"></svg>
+      <p class="note" style="text-align:center;margin:8px auto 0">Выше 760 мм давление считают повышенным, ниже 760 мм пониженным.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.breeze svg{width:100%;height:auto;display:block;border-radius:16px}
+.flow{stroke-dasharray:10 8;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+</style>
+<section class="band alt" id="veter"><div class="wrap">
+  <h2>Ветер</h2>
+  <p>Ветер: движение воздуха из области высокого давления в область низкого. Чем больше разница давлений, тем сильнее ветер.</p>
+  <div class="g2">
+    <div class="card breeze">
+      <h3>Бриз: переключите время суток</h3>
+      <div class="chips"><button id="bd" aria-pressed="true">День</button><button id="bn" aria-pressed="false">Ночь</button></div>
+      <svg id="bz" viewBox="0 0 560 260" role="img" aria-label="Схема бриза"></svg>
+      <p id="bt" style="margin-top:12px;font-size:16px"></p>
+    </div>
+    <div class="g3" style="grid-template-columns:minmax(0,1fr);gap:14px">
+      <div class="card"><h3>Бриз</h3><p style="margin:0;font-size:16px">Ветер на берегу моря или большого озера, меняет направление дважды в сутки. Его можно наблюдать на Капшагае и Балхаше.</p></div>
+      <div class="card"><h3>Муссон</h3><p style="margin:0;font-size:16px">Ветер, который меняет направление дважды в год: летом дует с океана на сушу, зимой с суши на океан.</p></div>
+      <div class="card"><h3>Роза ветров</h3><p style="margin:0;font-size:16px">График, который показывает, сколько дней за месяц дули ветры каждого направления. Самый длинный луч показывает господствующий ветер.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.hum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:820px){.hum{grid-template-columns:minmax(0,1fr)}}
+.tank{height:200px;border-radius:16px;border:2px solid var(--line);position:relative;overflow:hidden;background:var(--card)}
+.tank i{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,#8cc3f5,#3b74d6);transition:height .3s}
+.tank span{position:absolute;inset:0;display:grid;place-items:center;font-family:Montserrat;font-weight:900;font-size:40px;color:var(--ink);mix-blend-mode:normal}
+.maxv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px;text-align:center;font-size:14px}
+.maxv div{background:var(--band);border-radius:10px;padding:8px 4px}.maxv b{display:block;font-size:18px}
+</style>
+<section class="band" id="vlazhnost"><div class="wrap">
+  <h2>Влажность воздуха</h2>
+  <p>Абсолютная влажность показывает, сколько граммов водяного пара в 1 м³ воздуха. Относительная влажность показывает в процентах, насколько воздух близок к насыщению. Тёплый воздух может вместить больше пара, чем холодный.</p>
+  <div class="card hum">
+    <div>
+      <h3>Калькулятор относительной влажности</h3>
+      <label>Температура воздуха<select id="ht"><option value="-10">-10 °C</option><option value="0">0 °C</option><option value="10">+10 °C</option><option value="20" selected>+20 °C</option><option value="30">+30 °C</option></select></label>
+      <label style="display:block;margin-top:12px">Пара в 1 м³: <b id="hav">10 г</b><input type="range" id="ha" min="0" max="30" step="0.5" value="10"></label>
+      <p class="note">Наибольшее количество пара, которое вмещает 1 м³ воздуха:</p>
+      <div class="maxv" id="maxv"></div>
+    </div>
+    <div>
+      <div class="tank"><i id="hf"></i><span id="hr">59%</span></div>
+      <p id="hm" style="margin-top:12px;font-size:16px"></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.cl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cl svg{width:100%;height:96px;display:block;margin-bottom:10px}
+.cl p{font-size:15.5px;margin:0}
+@media(max-width:900px){.cl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pr{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pr span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15.5px}
+.pr b{color:var(--sky)}
+</style>
+<section class="band alt" id="oblaka"><div class="wrap">
+  <h2>Облака и осадки</h2>
+  <p>Когда воздух поднимается, он охлаждается. Пар в нём достигает насыщения и сгущается в капли или кристаллы льда: так рождаются облака. Капли укрупняются и выпадают осадками.</p>
+  <div class="cl" id="clouds"></div>
+  <div class="pr">
+    <span><b>Дождь</b> капли из облаков</span><span><b>Снег</b> ледяные кристаллы</span><span><b>Град</b> куски льда из кучево-дождевых облаков</span><span><b>Роса и иней</b> оседают из воздуха у поверхности</span>
+  </div>
+  <p class="note" style="margin-top:12px">Осадки измеряют осадкомером, в миллиметрах слоя воды.</p>
+</div></section>
+
+<style>
+.wc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+@media(max-width:820px){.wc{grid-template-columns:minmax(0,1fr)}}
+.wc ul{margin:0;padding-left:20px;font-size:16px}.wc li{margin-bottom:6px}
+.factors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.factors div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.factors b{font-family:Montserrat;font-weight:800;display:block;margin-bottom:4px}
+.factors p{font-size:15px;margin:0}
+@media(max-width:900px){.factors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="pogoda"><div class="wrap">
+  <h2>Погода и климат</h2>
+  <div class="wc">
+    <div class="card"><h3>Погода</h3><p style="font-size:16px">Состояние нижнего слоя атмосферы в данном месте в данный момент. Меняется за часы и дни.</p>
+      <ul><li>температура и давление</li><li>ветер и влажность</li><li>облачность и осадки</li></ul></div>
+    <div class="card"><h3>Климат</h3><p style="font-size:16px">Многолетний режим погоды, характерный для местности. Его описывают по наблюдениям за десятки лет.</p>
+      <ul><li>средние температуры месяцев и года</li><li>годовая сумма осадков</li><li>господствующие ветры</li></ul></div>
+  </div>
+  <h3 style="margin-top:30px">От чего зависит климат</h3>
+  <div class="factors">
+    <div><b>Широта</b><p>угол падения солнечных лучей</p></div>
+    <div><b>Удалённость от океана</b><p>чем дальше, тем климат континентальнее, как в Казахстане</p></div>
+    <div><b>Рельеф</b><p>горы задерживают воздух, в них холоднее</p></div>
+    <div><b>Течения и ветры</b><p>приносят тепло или холод</p></div>
+  </div>
+</div></section>
+
+<style>
+.ai{display:grid;gap:12px}
+.ai .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 18px;align-items:center;padding:18px 22px}
+.ai .q{font-size:17px}.ai .bt{display:flex;gap:8px}
+.ai .ex{grid-column:1/-1;display:none;padding:12px 16px;border-radius:12px;font-size:16px}
+.ai .card.done .ex{display:block}
+.ai .ex.y{background:light-dark(#e6f6f1,#10322b)}.ai .ex.n{background:light-dark(#fdebee,#3a1820)}
+@media(max-width:620px){.ai .card{grid-template-columns:minmax(0,1fr)}}
+.score{margin-top:16px;font-weight:600}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:16px 20px;max-width:760px;margin-bottom:22px;font-size:16px}
+.bubble b{color:var(--sky)}
+</style>
+<section class="band alt" id="proverka"><div class="wrap">
+  <h2>Проверь ИИ</h2>
+  <div class="bubble"><b>ИИ-помощник написал справку об атмосфере.</b> Найдите, где он ошибся. Проверяйте по учебнику, а не на память.</div>
+  <div class="ai" id="ai"></div>
+  <p class="score" id="sc"></p>
+</div></section>
+
+<style>
+.test{background:var(--deep);color:#fff;border-radius:26px;padding:clamp(24px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.test h2{color:#fff}.test p{color:#cfdcf5}
+.test a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;border-radius:999px;background:var(--sun);color:#14213d;font-weight:700;text-decoration:none;font-size:18px}
+@media(max-width:720px){.test{grid-template-columns:minmax(0,1fr)}}
+footer{padding:30px max(5vw,16px);font-size:14px;color:var(--mut);text-align:center}
+</style>
+<section class="band" id="test"><div class="wrap">
+  <div class="test">
+    <div><h2>Итоговый тест по разделу</h2><p>10 вопросов, пояснение после каждого ответа и повтор ошибок. Открывается на телефоне.</p></div>
+    <a href="https://kakimzhandan.github.io">Пройти тест</a>
+  </div>
+</div></section>
+<footer>Платформа сделана с помощью ИИ методом вайб-кодинга. Перед уроком учитель сверяет факты с учебником. Какимжан Даниял, КГУ «Школа-гимназия №68», Алматы</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const fmt=(v,d=1)=>(Math.round(v*10**d)/10**d).toString().replace('.',',').replace('-','−');
+
+/* ---------- Слои ---------- */
+const L=[
+ {n:'Тропосфера',r:'0 - 8-18 км',c:'#8cc3f5',top:12,t:'Здесь 80% воздуха и почти весь водяной пар. Облака, осадки, ветер: вся погода.'},
+ {n:'Стратосфера',r:'до 50-55 км',c:'#5a9bf0',top:50,t:'Озоновый слой на высоте 20-25 км задерживает ультрафиолет. Выше 25 км теплеет.'},
+ {n:'Мезосфера',r:'до 80-90 км',c:'#3b6fd0',top:85,t:'Самый холодный слой, около −90 °C. Здесь сгорают метеоры.'},
+ {n:'Термосфера',r:'до 800 км',c:'#28499e',top:800,t:'Воздух очень разрежен, температура растёт. Полярные сияния, орбита МКС около 400 км.'},
+ {n:'Экзосфера',r:'выше 800 км',c:'#14213d',top:1e9,t:'Переход в космос. Частицы газов улетают в космическое пространство.'}];
+$('layers').innerHTML=L.map(l=>`<div class="card" style="--c:${l.c}"><b>${l.n}</b><small>${l.r}</small><p>${l.t}</p></div>`).join('');
+
+/* ---------- Профиль атмосферы ---------- */
+const TP=[[0,15],[11,-56],[20,-56],[32,-44],[47,-2],[51,-2],[71,-58],[85,-86],[100,-78],[110,-33],[120,87]];
+const PP=[[0,760],[5.5,380],[11,170],[20,41],[32,6.6],[47,0.83],[71,0.03],[85,0.003],[100,0.0002],[120,0.00002]];
+const lin=(a,h)=>{for(let i=1;i<a.length;i++)if(h<=a[i][0]){const[x0,y0]=a[i-1],[x1,y1]=a[i];return y0+(y1-y0)*(h-x0)/(x1-x0)}return a[a.length-1][1]};
+const logi=(a,h)=>{for(let i=1;i<a.length;i++)if(h<=a[i][0]){const[x0,y0]=a[i-1],[x1,y1]=a[i];return Math.exp(Math.log(y0)+(Math.log(y1)-Math.log(y0))*(h-x0)/(x1-x0))}return a[a.length-1][1]};
+const layerAt=h=>h<=12?'тропосфера':h<=50?'стратосфера':h<=85?'мезосфера':'термосфера';
+const pFmt=p=>p>=10?Math.round(p)+' мм':p>=0.1?fmt(p,1)+' мм':p>=0.001?fmt(p,3)+' мм':'почти 0';
+
+const svg=$('sky'),NS='http://www.w3.org/2000/svg';
+const Y=(h,H)=>H*(1-Math.sqrt(h/120))*0.94+H*0.03;
+function draw(){
+ const W=svg.clientWidth||600,H=svg.clientHeight||560;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const bands=[[0,12,'#9fd0ff','#5a9bf0'],[12,50,'#5a9bf0','#3b6fd0'],[50,85,'#3b6fd0','#28499e'],[85,120,'#28499e','#0b1530']];
+ let s='<defs>'+bands.map((b,i)=>`<linearGradient id="g${i}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${b[2]}"/><stop offset="1" stop-color="${b[3]}"/></linearGradient>`).join('')+
+   `<linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fffc0" stop-opacity="0"/><stop offset=".6" stop-color="#5fffc0" stop-opacity=".55"/><stop offset="1" stop-color="#b07dff" stop-opacity="0"/></linearGradient></defs>`;
+ bands.forEach((b,i)=>{s+=`<rect x="0" y="${Y(b[1],H)}" width="${W}" height="${Y(b[0],H)-Y(b[1],H)}" fill="url(#g${i})"/>`});
+ s+=`<rect x="0" y="0" width="${W}" height="${Y(120,H)}" fill="#0b1530"/>`;
+ // звёзды
+ let x=11;const r=()=>(x=(x*9301+49297)%233280)/233280;
+ for(let i=0;i<60;i++)s+=`<circle cx="${r()*W}" cy="${r()*Y(88,H)}" r="${r()*1.3+.4}" fill="#fff" opacity="${.3+r()*.6}"/>`;
+ // сияние
+ s+=`<path d="M${W*.08} ${Y(118,H)} C ${W*.3} ${Y(100,H)}, ${W*.5} ${Y(112,H)}, ${W*.75} ${Y(98,H)} L ${W*.75} ${Y(92,H)} C ${W*.5} ${Y(104,H)}, ${W*.3} ${Y(94,H)}, ${W*.08} ${Y(108,H)}Z" fill="url(#au)"/>`;
+ // озон
+ s+=`<rect x="0" y="${Y(25,H)}" width="${W}" height="${Y(20,H)-Y(25,H)}" fill="#a8f0de" opacity=".28"/>`;
+ // метеоры
+ [[.62,80,.7],[.82,76,.55]].forEach(([fx,h,o])=>{const cx=W*fx,cy=Y(h,H);s+=`<line x1="${cx-46}" y1="${cy-26}" x2="${cx}" y2="${cy}" stroke="#ffe6a8" stroke-width="2.5" stroke-linecap="round" opacity="${o}"/><circle cx="${cx}" cy="${cy}" r="3" fill="#fff6d6"/>`});
+ // самолёт 10 км
+ const ay=Y(10.8,H);s+=`<g transform="translate(${W*.6},${ay})" fill="#fff"><path d="M-22 0 L18 -2 L24 0 L18 2Z"/><path d="M-2 -1 L-10 -14 L-4 -14 L8 -1Z"/><path d="M-2 1 L-10 14 L-4 14 L8 1Z"/><path d="M-20 0 L-24 -7 L-20 -7 L-15 0Z"/></g><line x1="${W*.6-26}" y1="${ay}" x2="${W*.42}" y2="${ay}" stroke="#fff" stroke-width="2" opacity=".5" stroke-dasharray="2 5"/><text x="${W*.6}" y="${ay-18}" text-anchor="middle" font-family="Fira Sans" font-size="12.5" fill="#fff">самолёт, 11 км</text>`;
+ // облака
+ [[.18,3,38],[.4,5,26],[.78,2,44]].forEach(([fx,h,w])=>{const cx=W*fx,cy=Y(h,H);s+=`<g fill="#fff" opacity=".9"><ellipse cx="${cx}" cy="${cy}" rx="${w}" ry="${w*.34}"/><ellipse cx="${cx-w*.35}" cy="${cy-w*.2}" rx="${w*.42}" ry="${w*.36}"/><ellipse cx="${cx+w*.25}" cy="${cy-w*.28}" rx="${w*.5}" ry="${w*.44}"/></g>`});
+ // горы
+ const g=H*0.97;
+ s+=`<path d="M0 ${g} L${W*.12} ${Y(2.5,H)} L${W*.2} ${Y(1.6,H)} L${W*.34} ${Y(8.8,H)} L${W*.44} ${Y(3.2,H)} L${W*.56} ${Y(4.9,H)} L${W*.7} ${Y(1.2,H)} L${W} ${Y(.6,H)} L${W} ${H} L0 ${H}Z" fill="#1d3561"/>`+
+   `<path d="M${W*.3} ${Y(6.4,H)} L${W*.34} ${Y(8.8,H)} L${W*.375} ${Y(6.6,H)} L${W*.35} ${Y(7,H)} L${W*.33} ${Y(6.5,H)}Z" fill="#eef4ff"/>`+
+   `<path d="M${W*.53} ${Y(4.2,H)} L${W*.56} ${Y(4.9,H)} L${W*.59} ${Y(4.3,H)}Z" fill="#eef4ff"/>`;
+ // шкала
+ [0,5,12,20,30,50,70,85,100,120].forEach(h=>{const y=Y(h,H);s+=`<line x1="${W-46}" y1="${y}" x2="${W-36}" y2="${y}" stroke="#fff" opacity=".7"/><text x="${W-50}" y="${y+4}" text-anchor="end" font-size="12" fill="#fff" opacity=".8" font-family="Fira Sans">${h} км</text>`});
+ // подписи
+ const lab=[[6,'Тропосфера'],[38,'Стратосфера'],[22.5,'озоновый слой'],[68,'Мезосфера'],[104,'Термосфера']];
+ lab.forEach(([h,t],i)=>{s+=`<text x="16" y="${Y(h,H)+5}" font-family="Montserrat" font-weight="${i==2?600:800}" font-size="${i==2?13:16}" fill="#fff" opacity="${i==2?.9:.95}">${t}</text>`});
+ s+=`<text x="${W*.34+16}" y="${Y(8.8,H)+18}" text-anchor="start" font-family="Fira Sans" font-size="12.5" fill="#fff">Джомолунгма 8,8 км</text>`;
+ // курсор высоты
+ const hv=+$('h').value,cy=Y(hv,H);
+ s+=`<line x1="0" y1="${cy}" x2="${W}" y2="${cy}" stroke="#f2b544" stroke-width="3"/><circle cx="${W-36}" cy="${cy}" r="9" fill="#f2b544" stroke="#fff" stroke-width="3"/>`;
+ svg.innerHTML=s;
+}
+function upd(){
+ const h=+$('h').value;
+ $('hv').textContent=fmt(h,1)+' км';
+ $('rL').textContent=layerAt(h);
+ $('rT').textContent=fmt(lin(TP,h),0)+' °C';
+ $('rP').textContent=pFmt(logi(PP,h));
+ draw();
+}
+$('h').addEventListener('input',upd);
+const ro=new ResizeObserver(draw);ro.observe(svg);
+upd();
+
+/* ---------- Температура ---------- */
+const peaks=[['Алматы → Медеу',800,1690],['Алматы → Шымбулак',800,2260],['Алматы → Большое Алматинское озеро',800,2510],['Алматы → пик Талгар',800,4979]];
+$('peaks').innerHTML=peaks.map((p,i)=>`<button data-i="${i}" aria-pressed="false">${p[0]}</button>`).join('');
+$('peaks').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=peaks[b.dataset.i];$('dh').value=p[2]-p[1];[...$('peaks').children].forEach(x=>x.setAttribute('aria-pressed',x===b));tc()});
+function tc(){const t0=+$('t0').value||0,dh=Math.max(0,+$('dh').value||0);const t=t0-6*dh/1000;$('t1').textContent=fmt(t,1)+' °C';$('tw').textContent=`Подъём ${fmt(dh/1000,2)} км × 6 °C = на ${fmt(6*dh/1000,1)} °C холоднее`}
+['t0','dh'].forEach(i=>$(i).addEventListener('input',()=>{[...$('peaks').children].forEach(x=>x.setAttribute('aria-pressed','false'));tc()}));tc();
+function amp(){const v=['m1','m2','m3','m4'].map(i=>+$(i).value||0);const mx=Math.max(...v),mn=Math.min(...v);
+ $('amp').textContent=fmt(mx-mn,1)+' °C';$('avg').textContent=fmt(v.reduce((a,b)=>a+b,0)/4,1)+' °C';
+ const lo=Math.min(0,mn),span=Math.max(1,mx-lo);
+ $('th').innerHTML=v.map(x=>`<div style="height:${8+(x-lo)/span*150}px;background:${x===mx?'#e8743b':x===mn?'#5a9bf0':''}"><span>${fmt(x,1)}°</span></div>`).join('')}
+['m1','m2','m3','m4'].forEach(i=>$(i).addEventListener('input',amp));amp();
+
+/* ---------- Давление ---------- */
+const places=[['Уровень моря',0],['Астана',350],['Алматы',800],['Медеу',1690]];
+$('pplaces').innerHTML=places.filter(p=>p[1]<=1500).map(p=>`<button data-h="${p[1]}" aria-pressed="false">${p[0]}</button>`).join('');
+$('pplaces').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ph').value=Math.max(0,+b.dataset.h);[...$('pplaces').children].forEach(x=>x.setAttribute('aria-pressed',x===b));pc(+b.dataset.h)});
+function pc(over){const h=over??+$('ph').value;const p=760-h/10.5;$('phv').textContent=h+' м';$('pv').textContent=Math.round(p)+' мм рт. ст.';gauge(p)}
+function gauge(p){const a=(v)=>Math.PI*(1-(v-600)/200);const cx=160,cy=170,R=130;
+ let s='';for(let v=600;v<=800;v+=10){const ang=a(v),big=v%50===0;const r1=big?R-18:R-10;s+=`<line x1="${cx+R*Math.cos(ang)}" y1="${cy-R*Math.sin(ang)}" x2="${cx+r1*Math.cos(ang)}" y2="${cy-r1*Math.sin(ang)}" stroke="currentColor" stroke-width="${big?3:1.5}" opacity=".7"/>`;if(big)s+=`<text x="${cx+(R-36)*Math.cos(ang)}" y="${cy-(R-36)*Math.sin(ang)+5}" text-anchor="middle" font-size="14" fill="currentColor" font-family="Fira Sans">${v}</text>`}
+ const n=a(Math.min(800,Math.max(600,p))),m=a(760);
+ s+=`<line x1="${cx+R*Math.cos(m)}" y1="${cy-R*Math.sin(m)}" x2="${cx+(R-24)*Math.cos(m)}" y2="${cy-(R-24)*Math.sin(m)}" stroke="#f2b544" stroke-width="5"/>`;
+ s+=`<line x1="${cx}" y1="${cy}" x2="${cx+(R-30)*Math.cos(n)}" y2="${cy-(R-30)*Math.sin(n)}" stroke="#d14a63" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="#d14a63"/>`;
+ const g=$('gauge');g.style.color='var(--ink)';g.innerHTML=`<path d="M${cx-R} ${cy} A ${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="var(--line)" stroke-width="14"/>`+s+`<text x="${cx}" y="${cy+26}" text-anchor="middle" font-size="13" fill="currentColor" opacity=".7" font-family="Fira Sans">мм рт. ст., золотая метка: 760</text>`}
+$('ph').addEventListener('input',()=>{[...$('pplaces').children].forEach(x=>x.setAttribute('aria-pressed','false'));pc()});pc();
+
+/* ---------- Бриз ---------- */
+function breeze(day){
+ const sea=day?'#3b74d6':'#28499e',land=day?'#d9a15b':'#7a5a3a',skyc=day?'#d8ebff':'#14213d',tc=day?'#14213d':'#e6edfa';
+ const warmX=day?140:420,coldX=day?420:140,c=day?'#d14a63':'#f2b544';
+ let s=`<defs><marker id="ah" markerWidth="16" markerHeight="16" refX="4" refY="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L16 8 L0 16Z" fill="${c}"/></marker></defs><rect width="560" height="260" fill="${skyc}"/>`;
+ s+=day?`<circle cx="510" cy="34" r="20" fill="#f2b544"/>`:`<circle cx="510" cy="34" r="17" fill="#f0f4ff"/><circle cx="519" cy="29" r="15" fill="${skyc}"/>`;
+ s+=`<rect x="0" y="196" width="280" height="64" fill="${land}"/><rect x="280" y="204" width="280" height="56" fill="${sea}"/>`;
+ s+=`<text x="140" y="238" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16" fill="#fff">Суша</text><text x="420" y="238" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="16" fill="#fff">Море</text>`;
+ s+=`<text x="${warmX}" y="186" text-anchor="middle" font-family="Fira Sans" font-weight="600" font-size="13.5" fill="${tc}">тепло, давление ниже</text><text x="${coldX}" y="186" text-anchor="middle" font-family="Fira Sans" font-weight="600" font-size="13.5" fill="${tc}">прохладно, давление выше</text>`;
+ const d=day?1:-1;
+ s+=`<line class="flow" x1="${coldX-d*20}" y1="160" x2="${warmX+d*40}" y2="160" stroke="${c}" stroke-width="7" stroke-linecap="round" marker-end="url(#ah)"/>`;
+ s+=`<line class="flow" x1="${warmX}" y1="146" x2="${warmX}" y2="86" stroke="${c}" stroke-width="4" opacity=".75" marker-end="url(#ah)"/>`;
+ s+=`<line class="flow" x1="${warmX+d*-0}" y1="68" x2="${coldX+d*30}" y2="68" stroke="${c}" stroke-width="4" opacity=".75" marker-end="url(#ah)"/>`;
+ s+=`<line class="flow" x1="${coldX}" y1="84" x2="${coldX}" y2="140" stroke="${c}" stroke-width="4" opacity=".75" marker-end="url(#ah)"/>`;
+ s+=`<text x="280" y="128" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="15" fill="${c}">${day?'дневной бриз':'ночной бриз'}</text>`;
+ $('bz').innerHTML=s;
+ $('bt').textContent=day?'Днём суша нагревается быстрее воды. Над ней тёплый воздух поднимается, давление понижается, и внизу ветер дует с моря на сушу.':'Ночью суша остывает быстрее воды. Теперь над морем теплее и давление ниже, поэтому ветер дует с суши на море.';
+ $('bd').setAttribute('aria-pressed',day);$('bn').setAttribute('aria-pressed',!day);
+}
+$('bd').addEventListener('click',()=>breeze(true));$('bn').addEventListener('click',()=>breeze(false));breeze(true);
+
+/* ---------- Влажность ---------- */
+const MAX={'-10':2.3,'0':4.8,'10':9.4,'20':17.3,'30':30.4};
+$('maxv').innerHTML=Object.entries(MAX).sort((a,b)=>a[0]-b[0]).map(([t,v])=>`<div>${t>0?'+'+t:t} °C<b>${fmt(v,1)} г</b></div>`).join('');
+function hc(){const t=$('ht').value,mx=MAX[t];const ha=$('ha');ha.max=mx;let a=Math.min(+ha.value,mx);ha.value=a;
+ const r=a/mx*100;$('hav').textContent=fmt(a,1)+' г';$('hr').textContent=Math.round(r)+'%';$('hf').style.height=r+'%';
+ $('hm').textContent=r>=99.5?'Воздух насыщен: лишний пар сгущается, появляются туман, облака, роса.':r>=80?`Очень влажно: ещё ${fmt(mx-a,1)} г, и воздух насытится.`:r<=30?'Сухой воздух, как летом в пустыне.':`Воздух может принять ещё ${fmt(mx-a,1)} г пара.`;}
+$('ht').addEventListener('change',hc);$('ha').addEventListener('input',hc);hc();
+
+/* ---------- Облака ---------- */
+const cloud=(cx,cy,w,f)=>`<g fill="${f}"><ellipse cx="${cx}" cy="${cy}" rx="${w}" ry="${w*.32}"/><ellipse cx="${cx-w*.38}" cy="${cy-w*.16}" rx="${w*.42}" ry="${w*.34}"/><ellipse cx="${cx+w*.22}" cy="${cy-w*.3}" rx="${w*.52}" ry="${w*.46}"/></g>`;
+const CL=[
+ ['Перистые','выше 6 км','Тонкие, из ледяных кристаллов. Осадков не дают, но часто предвещают смену погоды.',`<rect width="200" height="96" rx="14" fill="#cfe6ff"/><g stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"><path d="M20 40 q 40 -26 80 -8 q 20 8 40 -6"/><path d="M50 62 q 50 -20 100 -4"/><path d="M110 30 q 30 -14 70 0"/></g>`],
+ ['Кучевые','1-2 км','Белые, плотные, с плоским основанием. Образуются днём, когда тёплый воздух поднимается.',`<rect width="200" height="96" rx="14" fill="#cfe6ff"/>${cloud(100,66,46,'#fff')}`],
+ ['Слоистые','до 2 км','Серая сплошная пелена. Дают морось или мелкий снег.',`<rect width="200" height="96" rx="14" fill="#c4cfdd"/><rect x="0" y="30" width="200" height="30" fill="#9aa8bb"/><g stroke="#6f8aa8" stroke-width="2"><line x1="40" y1="68" x2="36" y2="78"/><line x1="90" y1="70" x2="86" y2="80"/><line x1="140" y1="68" x2="136" y2="78"/></g>`],
+ ['Кучево-дождевые','от 1 до 10 км','Огромные тёмные башни. Ливни, грозы, град.',`<rect width="200" height="96" rx="14" fill="#8ea3bf"/>${cloud(100,52,52,'#5b6b85')}<path d="M104 62 l-10 16 h10 l-8 16 l20 -22 h-10 l8 -10z" fill="#f2b544"/>`]];
+$('clouds').innerHTML=CL.map(c=>`<div class="card"><svg viewBox="0 0 200 96" aria-hidden="true">${c[3]}</svg><h3 style="margin-bottom:2px">${c[0]}</h3><p class="note" style="margin-bottom:6px">${c[1]}</p><p>${c[2]}</p></div>`).join('');
+
+/* ---------- Проверь ИИ ---------- */
+const Q=[
+ ['Озоновый слой находится в тропосфере, поэтому он защищает нас от ультрафиолета.',false,'Ошибка. Озоновый слой находится в стратосфере, на высоте 20-25 км.'],
+ ['При подъёме на каждый километр в тропосфере воздух охлаждается примерно на 6 °C.',true,'Верно. Так в учебнике: около 6 °C на 1 км, или 0,6 °C на 100 м.'],
+ ['С высотой атмосферное давление растёт, потому что воздух становится холоднее.',false,'Ошибка. С высотой давление уменьшается: над нами остаётся всё меньше воздуха.'],
+ ['Днём бриз дует с моря на сушу.',true,'Верно. Днём суша теплее моря, давление над ней ниже, и ветер дует с моря.'],
+ ['Холодный воздух может вместить больше водяного пара, чем тёплый.',false,'Ошибка. Наоборот: при +30 °C в 1 м³ помещается около 30 г пара, а при 0 °C около 5 г.']];
+let got=0,ans=0;
+$('ai').innerHTML=Q.map((q,i)=>`<div class="card" id="q${i}"><div class="q">${q[0]}</div><div class="bt"><button data-i="${i}" data-v="1">Верно</button><button data-i="${i}" data-v="0">Ошибка</button></div><div class="ex ${q[1]?'y':'n'}"></div></div>`).join('');
+$('ai').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,c=$('q'+i);if(c.classList.contains('done'))return;
+ const right=(b.dataset.v==='1')===Q[i][1];c.classList.add('done');b.setAttribute('aria-pressed','true');
+ c.querySelector('.ex').textContent=(right?'Правильно. ':'Не совсем. ')+Q[i][2];ans++;if(right)got++;
+ $('sc').textContent=`Проверено ${ans} из ${Q.length}, верно ${got}.`+(ans===Q.length?(got===Q.length?' Отлично: вы поймали ИИ на всех ошибках.':' Повторите разделы, где ошиблись.'):'');});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>

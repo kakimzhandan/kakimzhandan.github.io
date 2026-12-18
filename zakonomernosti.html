@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Закономерности географической оболочки</title>
+<meta name="claude:search" content="Интерактивный сайт урока географии для 8 класса о закономерностях географической оболочки в природном стиле с листьями, цветами и водой. На странице разрез гор с ёлками и лугами и ползунок высоты с известными местами, разминка «правда или миф», карточки закономерностей, четыре цифровых задания для работы на телефоне (анализ данных, поиск в интернете, проверка ответа ИИ, расчёт) и рефлексия «Цветок». Разделы листаются как слайды стрелками клавиатуры или кнопками внизу. Похоже на цифровой рабочий лист или учебный лонгрид.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: тёплый, живой, школьный, но точный.
+   IDEA: прогулка от реки у подножия к ледникам: страница как гербарий и полевой дневник.
+   PICTURE: большой разрез горы с ёлками, лугом, рекой и ползунком высоты; волны воды между разделами, листья и цветы по краям.
+   COLOUR and TYPE: листовой зелёный, речной голубой, акцент цвета лепестка, солнечно-жёлтый; Nunito.
+   LAYOUT: первый экран: вопрос и гора; дальше полосы: разминка, закономерности, задания, проверка ИИ, рефлексия. */
+:root{color-scheme:light dark;--bg:light-dark(#f4faf2,#0e1b14);--ink:light-dark(#173225,#e4f1e7);--mut:light-dark(#4f6a5b,#a6c1b0);--card:light-dark(#ffffff,#152a1f);--line:light-dark(#d3e6d3,#2a4535);--leaf:light-dark(#2f7a4f,#86d1a1);--leaf2:#6fb35a;--water:light-dark(#3d8fc4,#8ccaf0);--petal:light-dark(#d9577d,#f28fab);--sun:#f5c443;--band:light-dark(#e6f3e3,#122419)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;text-wrap:balance;margin:0 0 .45em}
+h2{font-size:clamp(28px,3.4vw,40px);color:var(--leaf)}h3{font-size:21px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto;position:relative}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:999px;border:2px solid var(--leaf);background:var(--card);color:var(--ink);padding:0 18px;cursor:pointer;font-weight:600}
+button:hover{background:light-dark(#eaf6ea,#1b3527)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wave{display:block;width:100%;height:46px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="lf" viewBox="0 0 60 30"><path d="M0 15 C18 -2 45 0 60 15 C45 30 18 32 0 15Z"/><path d="M3 15 H55" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/></symbol>
+ <symbol id="fl" viewBox="0 0 40 40"><g><circle cx="20" cy="9" r="8"/><circle cx="30.5" cy="16.6" r="8"/><circle cx="26.5" cy="29" r="8"/><circle cx="13.5" cy="29" r="8"/><circle cx="9.5" cy="16.6" r="8"/></g><circle cx="20" cy="20" r="6" fill="#f5c443"/></symbol>
+</defs></svg>
+
+<style>
+.top{background:var(--leaf);}
+.top nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 20px;padding:10px max(5vw,16px)}
+.top a{color:light-dark(#e8f6ea,#0e1b14);text-decoration:none;padding:6px 0;font-weight:600}
+.top .logo{display:flex;align-items:center;gap:8px;font-weight:800}
+.hero{background:linear-gradient(180deg,light-dark(#dff0fa,#0f2230) 0%,light-dark(#eef8ee,#0e1b14) 75%)}
+.hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center}
+.hero h1{font-size:clamp(34px,4.4vw,52px);color:var(--leaf)}
+.q{position:relative;font-size:clamp(19px,2vw,23px);background:var(--card);border:2px solid var(--petal);border-radius:20px;padding:18px 22px;margin:16px 0;box-shadow:0 6px 0 light-dark(#f6d3dd,#3a1c26)}
+.q b{display:block;color:var(--petal);font-size:15px;margin-bottom:4px}
+.q svg{position:absolute;right:-12px;top:-14px;width:40px;height:40px;fill:var(--petal)}
+.qr{display:flex;gap:14px;align-items:center;background:var(--card);border:2px dashed var(--water);border-radius:18px;padding:10px 14px;margin:6px 0 14px}.qr img{border-radius:8px;flex:none}.qr b{display:block;color:var(--water)}@media(max-width:600px){.qr{display:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border-color:var(--water);font-size:15px;min-height:40px}
+.chips button[aria-pressed=true]{background:var(--water);color:#fff}
+.fig{position:relative;min-height:440px;border-radius:24px;overflow:hidden;box-shadow:0 10px 30px rgba(20,60,40,.15)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;align-items:center;margin-top:12px}
+.ctrl input{width:100%;accent-color:var(--leaf);height:44px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.read div{background:var(--card);border-radius:16px;padding:10px 14px;font-size:14px;color:var(--mut);border:1px solid var(--line)}
+.read strong{display:block;font-size:clamp(20px,2.4vw,28px);line-height:1.15;color:var(--ink)}
+#rT{white-space:nowrap}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}.fig{min-height:340px}}
+@media(max-width:520px){.read{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.read div:last-child{grid-column:1/-1}}
+</style>
+<style>
+.slide{min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.pager{position:fixed;right:max(2vw,12px);bottom:max(2vw,12px);z-index:20;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:6px;box-shadow:0 6px 20px rgba(20,60,40,.18)}
+.pager button{width:48px;height:48px;padding:0;font-size:24px;line-height:1;border-color:var(--leaf);background:var(--leaf);color:#fff}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager span{min-width:64px;text-align:center;font-weight:800;font-size:15px}
+.pager small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+@media(max-width:600px){.pager{display:none}}
+@media print{.pager{display:none}}
+</style>
+<nav class="pager" aria-label="Листать разделы"><button id="pgPrev" aria-label="Предыдущий раздел">&#8592;</button><span id="pgNum">1 / 6<small>Вызов</small></span><button id="pgNext" aria-label="Следующий раздел">&#8594;</button></nav>
+<header class="top"><nav aria-label="Разделы">
+<span class="logo"><svg width="26" height="14" fill="#a8dd8f"><use href="#lf"/></svg></span>
+<a href="#vyzov">Вызов</a><a href="#razminka">Разминка</a><a href="#zakonomernosti">Закономерности</a><a href="#zadaniya">Задания</a><a href="#proverka-ii">Проверка ответа ИИ</a><a href="#refleksiya">Рефлексия</a></nav></header>
+
+<section class="slide band hero" id="vyzov"><div class="wrap hgrid">
+ <div>
+  <h1>Закономерности географической оболочки</h1>
+  <p>География, 8 класс</p>
+  <div class="q"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#fl"/></svg><b>Проблемный вопрос</b>Почему в Алматы у подножия гор летом жарко, а на вершинах Заилийского Алатау лежат ледники?</div>
+  <div class="qr"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAAB/ElEQVR42u1bQZLEIAikNg/gSX7dJ/kAq5wEBDF7mtMuVntIJZGTXUA3II2vViXYwx72/8m+0VxldLr/XPf/do37x/PgMWz/3qg/9N2C/d/ak2ApS/GVzwfk+akbY8wNnGdGfNVXS3PXZfFt8ekH38fFC/A9AF8Nw+K1E+QL+B6DL5F6LVkSHpXhv8fkX43PzrR4Zl3k39z4On9uFqRfD/DnzPiu1YiCJ9fXrugpnGfS/DujsibhYfE5+G8BvnnxLa56ibvFbOHPUt/gDn6Vm185jVL+zKu00SlqYpxnxvw7o3Lb/dfYV3RnnGfO+PykXqk1l8WvLDQHpgV8c+qjUJoUGSQJVwBdb9BHieOzFCRpeu3WX+ix3AF8c+rfugiVcykVSVr4gD7KH58VRnrxZ61JX6hP5vXf/ruStRIu9O85+Zf3t+bRm6B/c+NL7B0i6/9a/vX6JPw3c/5dNGpTwkH/At/E+AYS7UN2AekOfHP3j7g7dfaBurGTaOTfzPMbfVdKLpe4E+ZzDugfRdUb+r+0xrFQ3zhjfsMc9tU9xHxO+vkrw3krfFyxZgl8k89PhiZ/LE1ivu6c+wuOql9dEDv0B4+4v+BVjemwPsQBfI/w32qEOc4/M+Zjj7g/OMLVozUpi/7vKfcXKKhee3PqDP6cXf/i/jvsYZ/K/gOxz51r0QGEHgAAAABJRU5ErkJggg==" alt="QR-код сайта урока" width="112" height="112"><div><b>Открой урок на телефоне</b>Отсканируй QR-код камерой телефона. Телефон используем только для заданий урока.</div></div>
+  <p><b>А ты где был?</b> Нажми на место и посмотри, какая там температура и природа.</p>
+  <div class="chips" id="chips"></div>
+ </div>
+ <div>
+  <div class="fig"><svg id="msvg" role="img" aria-label="Разрез горы с поясами: степь, лиственный лес, ельник, луга, ледники"></svg></div>
+  <div class="ctrl"><label for="alt"><b>Высота</b></label><input type="range" id="alt" min="800" max="5000" step="10" value="800"></div>
+  <div class="read"><div>Высота<strong id="rH">800 м</strong></div><div>Летом днём<strong id="rT">+24 °C</strong></div><div>Пояс<strong id="rB">Предгорная степь</strong></div></div>
+  <p class="note">Модель: у подножия на 800 м +24 °C, понижение примерно на 6 °C на каждый километр. Высоты мест и границы поясов примерные, схема упрощена.</p>
+ </div>
+</div></section>
+<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" style="background:light-dark(#eef8ee,#0e1b14)"><path d="M0 26 C150 6 300 46 450 26 S750 6 900 26 S1100 46 1200 26 V46 H0Z" style="fill:light-dark(#a9d6ef,#1c4a66)"/><path d="M0 34 C200 18 400 46 600 32 S1000 18 1200 34 V46 H0Z" style="fill:var(--band)"/></svg>
+
+<style>
+.flips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.flip{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:20px 20px 16px;text-align:left;min-height:190px;display:flex;flex-direction:column;gap:10px;cursor:pointer;color:var(--ink);font-weight:400;border-radius:22px}
+.flip .lbl{font-size:14px;color:var(--mut);font-weight:600}
+.flip .st{font-size:20px;font-weight:800;line-height:1.3}
+.flip .ans{display:none;font-size:16px}
+.flip.open .ans{display:block}.flip.open .hint{display:none}
+.flip .tag{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;color:#fff;margin-right:6px}
+.flip .hint{color:var(--water);font-weight:600;font-size:15px;margin-top:auto}
+.flip svg{position:absolute;right:14px;top:14px;width:34px;height:17px;fill:var(--leaf2);opacity:.8}
+</style>
+<section class="slide band" id="razminka" style="background:var(--band)"><div class="wrap">
+ <h2>Разминка: правда или миф?</h2>
+ <p>Учитель читает утверждение. Если считаешь, что это правда, подними руку. Потом нажми на карточку и проверь.</p>
+ <div class="flips" id="flips"></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--band)"><path d="M0 20 C200 46 400 0 600 20 S1000 46 1200 20 V46 H0Z" style="fill:var(--bg)"/></svg>
+
+<style>
+.laws{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.law{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;position:relative;overflow:hidden}
+.law::after{content:"";position:absolute;right:-30px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:light-dark(#eef7ec,#1a3426)}
+.law>*{position:relative;z-index:1}
+.law svg{width:68px;height:68px;display:block;margin-bottom:8px}
+.law p{margin:.3em 0}.law .ex{color:var(--mut);font-size:16px}.law .ex b{color:var(--ink)}
+</style>
+<section class="slide band" id="zakonomernosti"><div class="wrap">
+ <h2>Четыре главные закономерности</h2>
+ <p style="max-width:70ch">Заполняй таблицу в части 1 рабочего листа: закономерность, суть своими словами, пример из Казахстана.</p>
+ <div class="laws" id="laws"></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 26 C150 6 300 46 450 26 S750 6 900 26 S1100 46 1200 26 V46 H0Z" style="fill:var(--band)"/></svg>
+
+<style>
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.tabs button[aria-selected=true]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.panel ol{padding-left:1.3em}.panel li{margin:.35em 0}
+.desc{border-top:2px dotted var(--line);margin-top:14px;padding-top:12px;color:var(--mut);font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.row input,.row select,td select{min-height:44px;border:2px solid var(--line);border-radius:12px;padding:0 10px;background:var(--bg);color:var(--ink)}
+.row input{width:130px}
+.out{font-weight:800}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+table.d{border-collapse:collapse;width:100%;margin:8px 0}
+table.d th,table.d td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+table.d th{color:var(--leaf);font-size:15px}
+table.d td.n{text-align:right;white-space:nowrap}
+.ok{color:var(--leaf)}.no{color:var(--petal)}
+@media(max-width:600px){table.d{font-size:14px}table.d th,table.d td{padding:6px 4px}}
+</style>
+<section class="slide band" id="zadaniya" style="background:var(--band)"><div class="wrap">
+ <h2>Цифровые задания: каждый на своём телефоне</h2>
+ <p>Примерно по 3 минуты на задание. Ответы записывай в часть 2 рабочего листа, проверяй себя здесь.</p>
+ <div class="tabs" role="tablist" id="tabs"></div>
+ <div class="panel" id="panel" role="tabpanel"></div>
+</div></section>
+<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--band)"><path d="M0 20 C200 46 400 0 600 20 S1000 46 1200 20 V46 H0Z" style="fill:var(--bg)"/></svg>
+
+<style>
+.stm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+.stm .btns{display:flex;gap:8px}
+.stm button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stm .fb{grid-column:1/-1;font-size:16px;display:none}
+.stm.show .fb{display:block}.stm.good{border-color:var(--leaf)}.stm.wrong{border-color:var(--petal)}
+.stm.good .fb{color:var(--leaf)}.stm.wrong .fb{color:var(--petal)}
+.bot{background:light-dark(#e8f3fb,#13283a);border-radius:18px;padding:14px 18px;margin:0 0 16px}
+#score{font-weight:800;font-size:22px;margin-left:12px}
+@media(max-width:600px){.stm{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="slide band" id="proverka-ii"><div class="wrap" style="max-width:900px">
+ <h2>Проверка ответа ИИ</h2>
+ <p class="bot">Учитель спросил чат-бота: «Расскажи о закономерностях географической оболочки». В ответ вставлены ошибки. Голосуем руками за каждое утверждение, отмечаем ответ класса и нажимаем «Проверить».</p>
+ <div id="stmts"></div>
+ <p><button id="chk">Проверить</button><span id="score" aria-live="polite"></span></p>
+ <p class="note">Вывод для обсуждения: можно ли использовать ответ ИИ без проверки по учебнику?</p>
+</div></section>
+<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true" style="background:var(--bg)"><path d="M0 26 C150 6 300 46 450 26 S750 6 900 26 S1100 46 1200 26 V46 H0Z" style="fill:var(--band)"/></svg>
+
+<style>
+.fset{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 18px}
+.fset button{border-radius:22px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-color:var(--line);background:var(--card);font-weight:600;padding:12px}
+.fset button[aria-pressed=true]{border-color:var(--petal);box-shadow:0 0 0 3px var(--petal) inset}
+.fset svg{width:76px;height:76px}
+.refl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.refl label{display:block;font-weight:800;margin-bottom:6px}
+.refl textarea{width:100%;min-height:96px;border:2px solid var(--line);border-radius:16px;padding:10px;background:var(--card);color:var(--ink);resize:vertical}
+footer{position:relative;padding:60px max(5vw,16px) 22px;color:var(--mut);font-size:14px;background:var(--band)}
+footer svg.g{position:absolute;left:0;right:0;top:0;width:100%;height:56px}
+@media(max-width:520px){.fset button{min-height:120px;font-size:14px}.fset svg{width:56px;height:56px}}
+</style>
+<section class="slide band" id="refleksiya" style="background:var(--band)"><div class="wrap">
+ <h2>Рефлексия «Цветок»</h2>
+ <p>Каким ты стал после урока? Обведи свой вариант в рабочем листе.</p>
+ <div class="fset" id="fset"></div>
+ <div class="refl">
+  <div><label for="r1">Сегодня я понял...</label><textarea id="r1"></textarea></div>
+  <div><label for="r2">Мне было трудно...</label><textarea id="r2"></textarea></div>
+  <div><label for="r3">Мой ответ на проблемный вопрос</label><textarea id="r3"></textarea></div>
+ </div>
+ <p class="note">Домашнее задание: параграф по КТП; спроси родственников или знакомых из другого региона Казахстана, какая у них природа, и объясни отличие одной из закономерностей.</p>
+</div></section>
+<footer><svg class="g" id="grass" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"></svg>Урок «Закономерности географической оболочки», 8 класс. Учитель: Какимжан Д. Н.</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const BELTS=[[800,1200,'Предгорная степь','#e2cf86','Степь'],[1200,1700,'Лиственные леса','#9cc977','Лиственный лес'],[1700,2800,'Хвойные леса (ель Шренка)','#3b7f55','Ельник'],[2800,3400,'Альпийские и субальпийские луга','#bfe09a','Луга'],[3400,5000,'Снега и ледники','#f6fafc','Снега, ледники']];
+const PLACES=[['Алматы',800],['Кок-Тобе',1100],['Медеу',1700],['Шымбулак',2260],['Большое Алматинское озеро',2510],['Пик Талгар',4980]];
+const belt=h=>BELTS.find(b=>h>=b[0]&&h<b[1])||BELTS[BELTS.length-1];
+const temp=h=>24-6*(h-800)/1000;
+const fmtT=t=>{t=Math.round(t);return (t>0?'+':t<0?'−':'')+Math.abs(t)+' °C'};
+const s=$('#msvg'),alt=$('#alt');
+function tree(x,y,k,type){
+ if(type==='fir')return `<path d="M${x} ${y-26*k} L${x+9*k} ${y-6*k} L${x+4*k} ${y-6*k} L${x+11*k} ${y+6*k} L${x-11*k} ${y+6*k} L${x-4*k} ${y-6*k} L${x-9*k} ${y-6*k}Z" fill="#245c3c"/><rect x="${x-1.5*k}" y="${y+6*k}" width="${3*k}" height="${4*k}" fill="#6b4a2b"/>`;
+ if(type==='round')return `<rect x="${x-1.5*k}" y="${y}" width="${3*k}" height="${8*k}" fill="#7a5532"/><circle cx="${x}" cy="${y-4*k}" r="${8*k}" fill="#6fae4f"/><circle cx="${x+4*k}" cy="${y-7*k}" r="${4*k}" fill="#86c463"/>`;
+ if(type==='flower'){const c=['#e8708f','#f5c443','#b49be0'][Math.abs(Math.round(x))%3];return `<circle cx="${x}" cy="${y}" r="${2.6*k}" fill="${c}"/>`}
+ return `<path d="M${x-5*k} ${y} Q${x} ${y-9*k} ${x+5*k} ${y}" stroke="#b99a3e" stroke-width="${1.5*k}" fill="none"/>`;
+}
+function draw(){
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const h=+alt.value,base=H-44,top=30,small=W<520,k=Math.max(.6,Math.min(1.1,W/640));
+ const y=v=>base-(v-800)/(5000-800)*(base-top);
+ const cx=W*.42,half=Math.min(W*.39,H*.95);
+ const f=v=>1-(v-800)/4200,xl=v=>cx-half*f(v),xr=v=>cx+half*f(v)*.86;
+ let g=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fc6ea"/><stop offset="1" stop-color="#e6f4fb"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#sky)"/>`;
+ g+=`<circle cx="${W*.86}" cy="${H*.15}" r="${30*k}" fill="#f5c443"/><circle cx="${W*.86}" cy="${H*.15}" r="${42*k}" fill="#f5c443" opacity=".25"/>`;
+ [[W*.12,H*.14],[W*.66,H*.09]].forEach(([a,b])=>{g+=`<g fill="#fff" opacity=".9"><ellipse cx="${a}" cy="${b}" rx="${34*k}" ry="${12*k}"/><ellipse cx="${a+18*k}" cy="${b-8*k}" rx="${22*k}" ry="${12*k}"/></g>`});
+ g+=`<path d="M${W*.62} ${base} L${W*.8} ${y(3300)} L${W*1.02} ${base}Z" fill="#9fb9c9" opacity=".55"/>`;
+ BELTS.forEach(b=>{const a=b[0],c=b[1];g+=`<path d="M${xl(a)} ${y(a)} L${xl(c)} ${y(c)} L${xr(c)} ${y(c)} L${xr(a)} ${y(a)}Z" fill="${b[3]}"/>`});
+ g+=`<path d="M${cx} ${y(5000)} L${xr(800)} ${y(800)} L${xr(5000)} ${y(5000)}Z" fill="#000" opacity=".07"/>`;
+ let r=7;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+ const deco=(a,b,n,type)=>{for(let i=0;i<n;i++){const v=a+(b-a)*(.18+.64*rnd()),x0=xl(v)+14*k,x1=xr(v)-14*k;if(x1>x0)g+=tree(x0+(x1-x0)*rnd(),y(v),k*(type==='fir'?.9:1),type)}};
+ deco(820,1180,small?5:9,'grass');deco(1250,1650,small?6:10,'round');deco(1750,2750,small?10:18,'fir');deco(2850,3350,small?10:18,'flower');
+ g+=`<rect x="0" y="${base}" width="${W}" height="${H-base}" fill="#9cc977"/>`;
+ g+=`<path d="M0 ${base+20} C${W*.2} ${base+8} ${W*.35} ${base+34} ${W*.55} ${base+22} S${W*.85} ${base+12} ${W} ${base+24} V${base+38} C${W*.8} ${base+30} ${W*.6} ${base+44} ${W*.4} ${base+36} S${W*.1} ${base+30} 0 ${base+40}Z" fill="#4f9fd1"/>`;
+ for(let i=0;i<(small?4:8);i++)g+=tree(W*(.04+.12*i),base+10,k*.8,'flower');
+ if(!small)BELTS.forEach(b=>{const m=(b[0]+b[1])/2;g+=`<text x="${xr(m)+12*k}" y="${y(m)+5}" font-size="14" font-weight="700" fill="#173225" font-family="Nunito,Arial,sans-serif" paint-order="stroke" stroke="#ffffffaa" stroke-width="3">${b[4]}</text>`});
+ [1000,2000,3000,4000].forEach(v=>{g+=`<text x="10" y="${y(v)+4}" font-size="12" fill="#173225" font-family="Nunito,Arial,sans-serif">${v} м</text>`});
+ const px=xl(h)+(cx-xl(h))*.3,py=y(h);
+ g+=`<line x1="44" x2="${W-10}" y1="${py}" y2="${py}" stroke="#d9577d" stroke-width="2" stroke-dasharray="6 5"/>`;
+ g+=`<g transform="translate(${px} ${py})"><circle r="13" fill="#d9577d" stroke="#fff" stroke-width="3"/><path d="M-4 -2 L0 -7 L4 -2 M0 -7 V6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`;
+ s.innerHTML=g;
+}
+function upd(){const h=+alt.value;$('#rH').textContent=h.toLocaleString('ru-RU')+' м';$('#rT').textContent=fmtT(temp(h));$('#rB').textContent=belt(h)[2];
+ document.querySelectorAll('#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===h));draw()}
+$('#chips').innerHTML=PLACES.map(p=>`<button data-h="${p[1]}" aria-pressed="false">${p[0]} · около ${p[1].toLocaleString('ru-RU')} м</button>`).join('');
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;alt.value=b.dataset.h;upd()});
+const ro=new ResizeObserver(draw);ro.observe(s);alt.addEventListener('input',upd);upd();
+
+const FL=[['Чем выше в горы, тем ближе к Солнцу, значит, там теплее.',false,'С высотой становится холоднее: воздух нагревается от земли, а не от Солнца напрямую. Температура падает примерно на 6 °C на каждый километр.'],
+ ['Тюльпаны в степях Казахстана зацветают каждую весну.',true,'Это годовой ритм природы. Закономерность: ритмичность.'],
+ ['Если высохнет море, изменится только вода.',false,'Аральское море показало обратное: изменились почвы, климат, растения, животные и здоровье людей. Закономерность: целостность.']];
+$('#flips').innerHTML=FL.map((f,i)=>`<button class="flip" id="f${i}" aria-expanded="false"><svg viewBox="0 0 60 30" aria-hidden="true"><use href="#lf"/></svg><span class="lbl">Утверждение ${i+1}</span><span class="st">${f[0]}</span><span class="hint">Нажми, чтобы проверить</span><span class="ans"><span class="tag" style="background:${f[1]?'var(--leaf)':'var(--petal)'}">${f[1]?'Правда':'Миф'}</span>${f[2]}</span></button>`).join('');
+$('#flips').addEventListener('click',e=>{const b=e.target.closest('.flip');if(!b)return;const o=b.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+
+const LAWS=[
+ ['Целостность','Все компоненты природы связаны: изменение одного вызывает изменение других.','<b>Казахстан:</b> Аральское море. Забор воды на орошение, море мелеет, солёные пыльные бури, климат становится суше.','<circle cx="22" cy="26" r="13" fill="#4f9fd1"/><circle cx="46" cy="26" r="13" fill="#6fb35a"/><circle cx="34" cy="46" r="13" fill="#e2b04a"/>'],
+ ['Ритмичность','Природные явления повторяются во времени: суточные и годовые ритмы.','<b>Казахстан:</b> весной в степи цветут тюльпаны, к середине лета трава выгорает.','<circle cx="34" cy="34" r="22" fill="none" stroke="#6fb35a" stroke-width="6" stroke-dasharray="26 8"/><use href="#fl" x="22" y="22" width="24" height="24" fill="#e8708f"/>'],
+ ['Широтная зональность','Природные зоны сменяются от экватора к полюсам. Причина: неравномерное поступление солнечного тепла.','<b>Казахстан:</b> с севера на юг лесостепь, степь, полупустыня, пустыня.','<rect x="6" y="6" width="56" height="14" rx="4" fill="#6fb35a"/><rect x="6" y="22" width="56" height="14" rx="4" fill="#c9d96e"/><rect x="6" y="38" width="56" height="12" rx="4" fill="#e2cf86"/><rect x="6" y="52" width="56" height="10" rx="4" fill="#f0dfb0"/>'],
+ ['Высотная поясность','В горах пояса сменяются от подножия к вершине. Причина: с высотой температура понижается примерно на 6 °C на 1 км.','<b>Казахстан:</b> Заилийский Алатау: степи, леса, луга, ледники. Проверь ползунком в начале страницы.','<path d="M4 62 L34 6 L64 62Z" fill="#3b7f55"/><path d="M24 25 L34 6 L44 25 L38 21 L34 26 L30 21Z" fill="#fff"/>']];
+$('#laws').innerHTML=LAWS.map(l=>`<article class="law"><svg viewBox="0 0 68 68" aria-hidden="true">${l[3]}</svg><h3>${l[0]}</h3><p>${l[1]}</p><p class="ex">${l[2]}</p></article>`).join('');
+
+const CITIES=[['Петропавловск (север)','−16','+20','около 390','Лесостепь'],['Астана (центр)','−15','+20','около 340','Степь'],['Кызылорда (юг)','−7','+28','около 140','Пустыня']];
+const G=[
+ ['Задание 1','Климат трёх городов Казахстана',`<p>Примерные средние многолетние данные. Города даны с севера на юг.</p><table class="d"><thead><tr><th>Город</th><th>Январь</th><th>Июль</th><th>Осадки, мм в год</th><th>Природная зона</th></tr></thead><tbody>${CITIES.map((c,i)=>`<tr><td>${c[0]}</td><td class="n">${c[1]} °C</td><td class="n">${c[2]} °C</td><td class="n">${c[3]}</td><td><select id="z${i}" aria-label="Зона: ${c[0]}"><option value="">выбери</option><option>Лесостепь</option><option>Степь</option><option>Пустыня</option></select></td></tr>`).join('')}</tbody></table><ol><li>Как меняются с севера на юг температура июля и количество осадков?</li><li>Какая природная зона у каждого города?</li><li>Какую закономерность это показывает?</li></ol><div class="row"><button id="zBtn">Проверить зоны</button><span class="out" id="zOut" aria-live="polite"></span></div>`,'Читает цифровые данные; верно называет три зоны; называет закономерность (широтная зональность).'],
+ ['Задание 2','Поиск в интернете: Хан-Тенгри',`<p>Найди в интернете высоту Хан-Тенгри, высшей точки Казахстана. Запиши число и название сайта в рабочий лист, потом проверь здесь.</p><div class="row"><label for="hIn">Высота, м</label><input id="hIn" type="number" inputmode="numeric"><label for="srcIn" class="sr">Источник</label><select id="srcIn"><option value="">где нашёл?</option><option value="a">учебник или энциклопедия</option><option value="a">официальный сайт</option><option value="b">сайт новостей или туризма</option><option value="c">блог или соцсети</option><option value="c">ответ чат-бота</option></select><button id="hBtn">Проверить</button></div><p class="out" id="hOut" aria-live="polite"></p><p>Подумай: встретились ли тебе разные числа? Почему так может быть? Какой высотный пояс на вершине?</p>`,'Находит нужное число; оценивает надёжность источника; объясняет, почему источники расходятся.'],
+ ['Задание 3','Проверь ответ чат-бота','<p>Утверждения чат-бота есть в рабочем листе и в разделе <a href="#proverka-ii">«Проверка ответа ИИ»</a>.</p><ol><li>Отметь каждое утверждение: верно или неверно.</li><li>Исправь неверные и найди подтверждение в учебнике.</li><li>Сделай вывод: можно ли использовать ответ ИИ без проверки?</li></ol>','Находит три ошибки; исправляет их; делает вывод о необходимости проверки.'],
+ ['Задание 4','Данные, интерпретация, вывод','<p>У подножия гор на высоте 800 м температура воздуха +24 °C. На каждый километр подъёма температура понижается примерно на 6 °C.</p><ol><li><b>Данные:</b> рассчитай температуру на высоте 2 800 м и 4 000 м.</li><li><b>Интерпретация:</b> какие высотные пояса могут быть на этих высотах?</li><li><b>Вывод:</b> почему в горах природа меняется так же, как при движении к полюсам?</li></ol><p>Сначала посчитай сам, потом проверь:</p><div class="row"><label for="cIn">Высота, м</label><input id="cIn" type="number" min="800" max="5000" step="100" inputmode="numeric"><button id="cBtn">Проверить расчёт</button><span class="out" id="cOut" aria-live="polite"></span></div>','Верно считает; проверяет расчёт цифровым инструментом; называет пояса.']];
+let cur=0;try{cur=+(localStorage.getItem('zg-tab')||0)%4}catch(e){}
+function tabs(){
+ $('#tabs').innerHTML=G.map((g,i)=>`<button role="tab" id="t${i}" aria-selected="${i===cur}">${g[0]}</button>`).join('');
+ const g=G[cur];$('#panel').innerHTML=`<h3>${g[0]}. ${g[1]}</h3>${g[2]}<p class="desc"><b>Дескрипторы:</b> ${g[3]}</p>`;
+ const zb=$('#zBtn');if(zb)zb.addEventListener('click',()=>{let n=0;CITIES.forEach((c,i)=>{const el=$('#z'+i),ok=el.value===c[4];if(ok)n++;el.style.borderColor=el.value?(ok?'var(--leaf)':'var(--petal)'):''});$('#zOut').textContent=n===3?'Все три верно! Это широтная зональность.':`Верно: ${n} из 3. Подумай об осадках.`});
+ const hb=$('#hBtn');if(hb)hb.addEventListener('click',()=>{const v=+$('#hIn').value,src=$('#srcIn').value,o=$('#hOut');let t='';if(!v)t='Введи высоту, которую нашёл. ';else if(v>=6990&&v<=7015)t='Число верное. В источниках встречаются два значения: 6 995 м (высота скалы) и 7 010 м (вместе с ледяной шапкой). ';else t='Такое число не совпадает с надёжными источниками. Проверь по энциклопедии. ';t+=src==='a'?'Источник надёжный.':src==='b'?'Источник можно использовать, но сверь его с энциклопедией.':src==='c'?'Такой источник ненадёжен: проверь число по энциклопедии или учебнику.':'Выбери, где ты нашёл число.';o.textContent=t});
+ const cb=$('#cBtn');if(cb)cb.addEventListener('click',()=>{const v=+$('#cIn').value,o=$('#cOut');if(!v||v<800||v>5000){o.textContent='Введи высоту от 800 до 5 000 м';return}o.textContent=`${v.toLocaleString('ru-RU')} м: около ${fmtT(temp(v))}, пояс: ${belt(v)[2].toLowerCase()}`});
+}
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('[role=tab]');if(!t)return;cur=+t.id.slice(1);try{localStorage.setItem('zg-tab',cur)}catch(e){}tabs();$('#t'+cur).focus()});
+$('#tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;cur=(cur+(e.key==='ArrowRight'?1:G.length-1))%G.length;tabs();$('#t'+cur).focus()});
+tabs();
+
+const ST=[['Географическая оболочка состоит из атмосферы, гидросферы и литосферы.',false,'Неверно: пропущена биосфера. Оболочку образуют четыре сферы.'],
+ ['Широтная зональность возникает из-за различий в рельефе.',false,'Неверно: причина в неравномерном поступлении солнечного тепла на разные широты (шарообразность Земли).'],
+ ['При подъёме в горы температура воздуха повышается примерно на 6 °C на каждый километр.',false,'Неверно: температура понижается.'],
+ ['Смена времён года является примером ритмичности.',true,'Верно: это годовой ритм.'],
+ ['Изменение одного компонента природы вызывает изменения других компонентов.',true,'Верно: это целостность.']];
+const ans=ST.map(()=>null);
+$('#stmts').innerHTML=ST.map((x,i)=>`<div class="stm" id="s${i}"><span>${i+1}. ${x[0]}</span><span class="btns"><button data-i="${i}" data-v="1" aria-pressed="false">Верно</button><button data-i="${i}" data-v="0" aria-pressed="false">Неверно</button></span><span class="fb">${x[2]}</span></div>`).join('');
+$('#stmts').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;ans[i]=b.dataset.v==='1';b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#s'+i).className='stm'});
+$('#chk').addEventListener('click',()=>{let n=0;ST.forEach((x,i)=>{const el=$('#s'+i);if(ans[i]===null){el.className='stm';return}const ok=ans[i]===x[1];if(ok)n++;el.className='stm show '+(ok?'good':'wrong')});const left=ans.filter(a=>a===null).length;$('#score').textContent=`${n} из ${ST.length}`+(left?`, не отмечено: ${left}`:'')});
+
+const FS=[['Росток','пока не понял','<rect x="10" y="64" width="56" height="8" rx="3" fill="#b08758"/><path d="M38 64 V44" stroke="#2f7a4f" stroke-width="4"/><use href="#lf" x="38" y="34" width="24" height="12" fill="#6fb35a" transform="rotate(-25 38 40)"/><use href="#lf" x="14" y="38" width="24" height="12" fill="#9cc977" transform="rotate(25 38 44)"/>'],
+ ['Бутон','понял частично','<rect x="10" y="64" width="56" height="8" rx="3" fill="#b08758"/><path d="M38 64 V26" stroke="#2f7a4f" stroke-width="4"/><use href="#lf" x="38" y="44" width="22" height="11" fill="#6fb35a" transform="rotate(-25 38 50)"/><ellipse cx="38" cy="20" rx="9" ry="13" fill="#e8708f"/>'],
+ ['Цветок','понял и могу объяснить','<rect x="10" y="64" width="56" height="8" rx="3" fill="#b08758"/><path d="M38 64 V30" stroke="#2f7a4f" stroke-width="4"/><use href="#lf" x="38" y="46" width="22" height="11" fill="#6fb35a" transform="rotate(-25 38 52)"/><use href="#fl" x="18" y="2" width="40" height="40" fill="#e8708f"/>']];
+let fsel=-1;try{fsel=+(localStorage.getItem('zg-fl')??-1)}catch(e){}
+function fdraw(){$('#fset').innerHTML=FS.map((f,i)=>`<button data-i="${i}" aria-pressed="${i===fsel}"><svg viewBox="0 0 76 76" aria-hidden="true">${f[2]}</svg><b>${f[0]}</b><span>${f[1]}</span></button>`).join('')}
+$('#fset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fsel=+b.dataset.i;try{localStorage.setItem('zg-fl',fsel)}catch(e){}fdraw()});fdraw();
+['r1','r2','r3'].forEach(id=>{const t=$('#'+id);try{t.value=localStorage.getItem('zg-'+id)||''}catch(e){}t.addEventListener('input',()=>{try{localStorage.setItem('zg-'+id,t.value)}catch(e){}})});
+
+let gg='';for(let i=0;i<60;i++){const x=i*20+6,h=18+(i*37%22);gg+=`<path d="M${x} 56 Q${x+3} ${56-h/2} ${x+(i%2?6:-4)} ${56-h}" stroke="${i%3?'#6fb35a':'#2f7a4f'}" stroke-width="3" fill="none"/>`;if(i%7===3)gg+=`<use href="#fl" x="${x-8}" y="${56-h-14}" width="18" height="18" fill="${['#e8708f','#b49be0','#f5c443'][i%3]}"/>`}
+$('#grass').innerHTML=gg;
+const SL=[['vyzov','Вызов'],['razminka','Разминка'],['zakonomernosti','Закономерности'],['zadaniya','Задания'],['proverka-ii','Проверка ИИ'],['refleksiya','Рефлексия']].map(([id,n])=>[document.getElementById(id),n]);
+const curIdx=()=>{let k=0;SL.forEach(([el],i)=>{if(el.getBoundingClientRect().top<=window.innerHeight*.35)k=i});return k};
+const pgUpd=()=>{const k=curIdx();$('#pgNum').innerHTML=`${k+1} / ${SL.length}<small>${SL[k][1]}</small>`;$('#pgPrev').disabled=k===0;$('#pgNext').disabled=k===SL.length-1};
+const go=d=>{const k=Math.max(0,Math.min(SL.length-1,curIdx()+d));SL[k][0].scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});setTimeout(pgUpd,450)};
+$('#pgPrev').addEventListener('click',()=>go(-1));$('#pgNext').addEventListener('click',()=>go(1));
+document.addEventListener('keydown',e=>{const t=e.target;if(e.altKey||e.ctrlKey||e.metaKey)return;if(t.closest&&(t.closest('input,textarea,select,[role=tab],[contenteditable]')))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1)}});
+let pgT;window.addEventListener('scroll',()=>{clearTimeout(pgT);pgT=setTimeout(pgUpd,80)},{passive:true});pgUpd();
+
+}
+</script>
+</body></html>
